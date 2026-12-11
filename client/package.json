@@ -1,0 +1,43 @@
+{
+  "name": "mythcaller",
+  "productName": "Mythcaller",
+  "version": "0.9.0",
+  "description": "Mythcaller - a survivors-style 3D roguelite",
+  "main": "main.js",
+  "author": "Altizi",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis portable"
+  },
+  "build": {
+    "appId": "com.altizi.mythcaller",
+    "productName": "Mythcaller",
+    "files": [
+      "main.js",
+      "splash.html",
+      "config.json",
+      "game/**/*",
+      "build/icon.png"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "Mythcaller"
+    },
+    "portable": {
+      "artifactName": "Mythcaller-Portable-${version}.exe"
+    }
+  },
+  "devDependencies": {
+    "electron": "33.2.1",
+    "electron-builder": "25.1.8"
+  }
+}

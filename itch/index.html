@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mythcaller</title>
+<style>
+  html,body{margin:0;height:100%;background:#0d0a0f;overflow:hidden}
+  iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
+  #off{display:none;position:fixed;inset:0;place-items:center;color:#ffd27a;font:16px system-ui,sans-serif;text-align:center;padding:20px}
+</style>
+</head>
+<body>
+<!-- This page is what you upload to itch.io once. It always shows the newest version from GitHub Pages. -->
+<!-- Change GAME_URL below to your own GitHub Pages address. -->
+<iframe id="g" allow="fullscreen; autoplay; gamepad" allowfullscreen></iframe>
+<div id="off">Could not reach the game server. Check your connection and try again.</div>
+<script>
+  const GAME_URL = 'https://YOUR-GITHUB-NAME.github.io/mythcaller/';
+  const f = document.getElementById('g');
+  f.src = GAME_URL + '?from=itch&t=' + Date.now();
+  f.addEventListener('error', () => { document.getElementById('off').style.display = 'grid'; });
+</script>
+</body>
+</html>
